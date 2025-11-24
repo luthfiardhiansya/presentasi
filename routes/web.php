@@ -14,8 +14,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::prefix('tugas')->group(function () {
     Route::get('/transaksi/search', [App\Http\Controllers\TransaksiController::class, 'search'])->name('transaksi.search');
     Route::resource('kategori', App\Http\Controllers\KategoriController::class);
-    Route::resource('produk', App\Http\Controllers\ProdukController::class);
+    Route::resource('barang', App\Http\Controllers\BarangController::class);
+    Route::resource('supplier', App\Http\Controllers\SupplierController::class);
     Route::resource('transaksi', App\Http\Controllers\TransaksiController::class);
-    Route::resource('pembayaran', App\Http\Controllers\PembayaranController::class);
 })->middleware('auth');
-

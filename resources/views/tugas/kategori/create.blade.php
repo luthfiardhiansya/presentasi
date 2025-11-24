@@ -6,7 +6,7 @@
             <div class="card">
                 <div class="card-header">Tambah Data Kategori</div>
                 <div class="card-body">
-                    <form action="{{ ('Kategori.store') }}" method="POST">
+                    <form action="{{ route('kategori.store') }}" method="POST">
                          @csrf
                         <div class="mb-3">
                             <label class="form-label">Kategori</label>

@@ -4,39 +4,20 @@
     <div class="row">
         <div class="col">
             <div class="card">
-                <div class="card-header">Edit Data Pelanggan</div>
+                <div class="card-header">Edit Data Kategori</div>
                 <div class="card-body">
-                    <form action="{{ route('pelanggan.update',$pelanggan->id) }}" method="post">
+                    <form action="{{ route('kategori.update',$kategori->id) }}" method="post">
                          @method('PUT')
                          @csrf
                         <div class="mb-3">
-                            <label class="form-label">Nama Pelanggan</label>
-                            <input type="text" name="nama" class="form-control @error('nama') is-invalid @enderror">
-                            @error('nama')
+                            <label class="form-label">Kategori</label>
+                            <input type="text" name="nama_kategori" class="form-control @error('nama_kategori') is-invalid @enderror">
+                            @error('nama_kategori')
                             <span class="invalid-feedback" role="alert">
                                 <strong>{{ $message }}</strong>
                             </span>
                             @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Alamat Pelanggan</label>
-                            <input type="text" name="alamat" class="form-control @error('alamat') is-invalid @enderror">
-                            @error('alamat')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                            @enderror
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Nomor Handphone</label>
-                            <input type="text" name="no_hp" class="form-control @error('no_hp') is-invalid @enderror">
-                            @error('no_hp')
-                            <span class="invalid-feedback" role="alert">
-                                <strong>{{ $message }}</strong>
-                            </span>
-                            @enderror
-                        </div>
-                        <div class="mb-3">
+                        <div class="text-end">
                             <button type="submit" class="btn btn-sm btn-primary">Simpan</button>
                         </div>
                     </form>
@@ -45,3 +26,4 @@
         </div>
     </div>
 </div>
+@endsection

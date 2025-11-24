@@ -10,12 +10,12 @@ class KategoriController extends Controller
     public function index()
     {
         $kategori = Kategori::all();
-        return view('tugas.Kategori.index', compact('Kategori'));
+        return view('tugas.kategori.index', compact('kategori'));
     }
 
     public function create()
     {
-        return view('tugas.Kategori.create');
+        return view('tugas.kategori.create');
     }
 
     /**
@@ -27,17 +27,17 @@ class KategoriController extends Controller
             'nama_kategori'       => 'required'
         ]);
 
-        $Kategori                      = new Kategori();
-        $Kategori->nama_kategori       = $request->nama_kategori;
-        $Kategori->save();
+        $kategori                      = new Kategori();
+        $kategori->nama_kategori       = $request->nama_kategori;
+        $kategori->save();
 
-        return redirect()->route('Kategori.index');
+        return redirect()->route('kategori.index');
     }
 
     public function show(string $id)
     {
-        $Kategori = Kategori::findOrFail($id);
-        return view('tugas.Kategori.show', compact('Kategori'));
+        $kategori = Kategori::findOrFail($id);
+        return view('tugas.kategori.show', compact('kategori'));
     }
 
     /**
@@ -45,8 +45,8 @@ class KategoriController extends Controller
      */
     public function edit(string $id)
     {
-        $Kategori = Kategori::findOrFail($id);
-        return view('tugas.Kategori.edit', compact('Kategori'));
+        $kategori = Kategori::findOrFail($id);
+        return view('tugas.kategori.edit', compact('kategori'));
     }
 
     /**
@@ -58,17 +58,17 @@ class KategoriController extends Controller
             'nama_kategori'       => 'required'
         ]);
 
-        $Kategori                      = Kategori::findOrFail($id);
-        $Kategori->nama_kategori       = $request->nama_kategori;
-        $Kategori->save();
+        $kategori                      = Kategori::findOrFail($id);
+        $kategori->nama_kategori       = $request->nama_kategori;
+        $kategori->save();
 
-        return redirect()->route('Kategori.index');
+        return redirect()->route('kategori.index');
     }
 
     public function destroy(string $id)
     {
-        $Kategori = Kategori::findOrFail($id);
-        $Kategori->delete();
-        return redirect()->route('Kategori.index'); 
+        $kategori = Kategori::findOrFail($id);
+        $kategori->delete();
+        return redirect()->route('kategori.index'); 
     }
 }

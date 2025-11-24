@@ -6,14 +6,12 @@
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>{{ __('Pelanggan Wali') }}</span>
-                    <a href="{{ route('pelanggan.index') }}" class="btn btn-sm btn-outline-primary">Kembali</a>
+                    <span>{{ __('kategori') }}</span>
+                    <a href="{{ route('kategori.index') }}" class="btn btn-sm btn-outline-primary">Kembali</a>
                 </div>
 
                 <div class="card-body">
-                    <h4 class="fw-bold">{{ $pelanggan->nama }}</h4>
-                    <p class="mt-2 mb-1">Alamat: <strong>{{ $pelanggan->alamat }}</strong></p>
-                    <p class="mt-2 mb-1">Nomor Handphone: <strong>{{ $pelanggan->no_hp }}</strong></p>
+                    <h4 class="fw-bold">{{ $kategori->nama_kategori }}</h4>
                 </div>
             </div>
         </div>

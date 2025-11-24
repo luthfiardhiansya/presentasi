@@ -11,7 +11,6 @@ class Kategori extends Model
     protected $table    = 'kategoris';
     protected $fillable = ['nama_kategori'];
 
-    // Relasi: satu pelanggan punya banyak transaksi
     public function transaksi()
     {
         return $this->hasMany(Barang::class, 'id_kategori');

@@ -6,10 +6,10 @@
             <div class="card">
                 <div class="card-header">
                     <div class="float-start">
-                        {{ __('Kategori') }}
+                        {{ __('kategori') }}
                     </div>
                     <div class="float-end">
-                        <a href="{{ ('Kategori.create') }}" class="btn btn-sm btn-outline-primary">Tambah Data</a>
+                        <a href="{{ route('kategori.create') }}" class="btn btn-sm btn-outline-primary">Tambah Data</a>
                     </div>
                 </div>
 
@@ -19,22 +19,23 @@
                             <thead>
                                 <tr>
                                     <th>No</th>
-                                    <th>Nama Kategori</th>
+                                    <th class="text-center">Nama Kategori</th>
+                                    <th>Aksi </th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @php $no = 1; @endphp
-                                @forelse ($Kategoris as $data)
+                                @forelse ($kategori as $data)
                                 <tr>
                                     <td>{{ $no++ }}</td>
-                                    <td>{{ $data->nama }}</td>
+                                    <td class="text-center">{{ $data->nama_kategori }}</td>
                                     <td>
-                                        <form action="{{ ('Kategori.destroy', $data->id) }}" method="POST">
+                                        <form action="{{ route('kategori.destroy', $data->id) }}" method="POST">
                                             @csrf
                                             @method('DELETE')
-                                            <a href="{{ ('Kategori.show', $data->id) }}"
+                                            <a href="{{ route('kategori.show', $data->id) }}"
                                                 class="btn btn-sm btn-outline-dark">Show</a> |
-                                            <a href="{{ ('Kategori.edit', $data->id) }}"
+                                            <a href="{{ route('kategori.edit', $data->id) }}"
                                                 class="btn btn-sm btn-outline-success">Edit</a> |
                                             <button type="submit" onsubmit="return confirm('Are You Sure ?');"
                                                 class="btn btn-sm btn-outline-danger">Delete</button>
